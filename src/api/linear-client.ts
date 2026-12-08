@@ -546,7 +546,7 @@ export class LinearClient {
 			estimate: issue.estimate || 0,
 			sortOrder: issue.sortOrder || 0,
 			number: issue.number,
-			dueDate: issue.dueDate?.toISOString(),
+			dueDate: issue.dueDate,
 			completedAt: issue.completedAt?.toISOString(),
 			canceledAt: issue.canceledAt?.toISOString(),
 			autoClosedAt: issue.autoClosedAt?.toISOString(),

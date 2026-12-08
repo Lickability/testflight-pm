@@ -19,6 +19,14 @@ describe('TestFlight PM Linear regression', () => {
   };
   expect((await c.findDuplicateIssue(feedback))?.id).toBe('existing');
  });
+ test('duplicate lookup preserves a Linear calendar due date', async () => {
+  const issue = { id: 'existing', dueDate: '2026-01-07', description: `TestFlight ID: ${feedback.id}`,
+   state: { id: 'todo', type: 'unstarted' }, createdAt: new Date(), updatedAt: new Date() };
+  const c = client({ issues: async () => ({ nodes: [issue], pageInfo: { hasNextPage: false } }) });
+  delete c.convertToLinearIssue; // Exercise the real SDK-to-issue conversion.
+  c.getTeam = async () => ({ id: 'team' });
+  expect((await c.findDuplicateIssue(feedback))?.dueDate).toBe('2026-01-07');
+ });
  test('repeated feedback does not create a comment or issue', async () => {
   const c = client({ createComment: () => { throw Error('comment spam'); }, createIssue: () => { throw Error('duplicate issue'); } });
   c.findDuplicateIssue = async () => ({ id: 'existing' });
